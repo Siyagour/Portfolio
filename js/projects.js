@@ -31,8 +31,7 @@ for (const project of projectsData) {
   const moon = element("span", "");
   moon.className = "phase-moon";
   moon.setAttribute("aria-hidden", "true");
-  const phase = element("small", project.phaseName);
-  button.append(moon, phase, element("span", project.title.split(" (")[0]));
+  button.append(moon, element("span", project.title.split(" (")[0]));
   button.addEventListener("click", () => selectProject(project));
   orbit.append(button);
 }
@@ -51,8 +50,8 @@ function showDetails(project) {
   heading.id = "computer-title";
   const subtitle = element("p", project.preview);
   subtitle.className = "screen-deck";
-  const phase = element("p", project.phaseName + " / " + project.status);
-  phase.className = "screen-status";
+  const status = element("p", project.status);
+  status.className = "screen-status";
 
   const overview = element("div", "");
   overview.append(element("p", project.tagline));
@@ -98,7 +97,7 @@ function showDetails(project) {
     navigation.append(control);
   }
   page.append(overview);
-  content.replaceChildren(phase, heading, subtitle, navigation, page);
+  content.replaceChildren(status, heading, subtitle, navigation, page);
 }
 
 openButton.addEventListener("click", () => {

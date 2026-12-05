@@ -17,6 +17,8 @@ export const skillsData = {
   categories: [
     {
       id: "product-strategy",
+      illustration: "sketchbook",
+      example: "For Bachat Saathi, I helped design what happens after a missed call, from the first voice prompt to the point where a person might need help.",
       number: "01",
       title: "Product & Strategy",
       skills: [
@@ -32,6 +34,8 @@ export const skillsData = {
     },
     {
       id: "programming",
+      illustration: "terminal",
+      example: "On SatQuery AI, I helped turn our wireframe into a working React interface for asking questions about satellite images.",
       number: "02",
       title: "Programming",
       skills: [
@@ -46,6 +50,8 @@ export const skillsData = {
     },
     {
       id: "tools-platforms",
+      illustration: "toolbox",
+      example: "Floodsafe uses Streamlit to let someone draw an area on a map and explore its estimated population.",
       number: "03",
       title: "Tools & Platforms",
       skills: [
@@ -63,6 +69,8 @@ export const skillsData = {
     },
     {
       id: "technologies-explored",
+      illustration: "satellite",
+      example: "For SatQuery AI, I fine-tuned a model with QLoRA to work with optical and radar satellite imagery.",
       number: "04",
       title: "Technologies & Concepts Explored",
       caption: "Project-based exposure, including AI-assisted implementation and experimentation.",

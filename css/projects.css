@@ -36,11 +36,6 @@
   color: #e5ece6;
   font: 400 clamp(1.05rem, 2vw, 1.75rem)/1.18 Georgia, serif;
 }
-.phase-choices small {
-  margin-top: .6rem;
-  color: #c7d8d7;
-  font: .73rem/1.4 var(--font-mono);
-}
 .phase-moon {
   width: var(--moon-size);
   aspect-ratio: 1;

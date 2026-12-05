@@ -1,69 +1,61 @@
-/**
- * Skills Section Renderer — Compact Four-Card Layout
- * 
- * Strict Guidelines:
- * - Four approved categories in exact order:
- *   01 / PRODUCT (Product & Strategy)
- *   02 / CODE (Programming)
- *   03 / TOOLKIT (Tools & Platforms)
- *   04 / TECHNOLOGIES EXPLORED (Technologies & Concepts Explored)
- * - Three equal-width cards in row 1; one full-width card in row 2.
- * - Skills inline separated by middle dots ( · ).
- * - Understated caption below Category 04.
- * - Zero progress bars, percentages, star ratings, or invented skills.
- */
-
 import { skillsData } from "../data/skills.js";
 
-document.addEventListener("DOMContentLoaded", () => {
-  renderSkillsIndex();
-});
-
 export function renderSkillsIndex() {
-  const mount = document.getElementById("skills-mount");
-  if (!mount || !skillsData || !skillsData.categories) return;
+  const mount = document.querySelector("#skills-mount");
+  const choices = document.createElement("fieldset");
+  choices.className = "kit-choices";
+  const legend = document.createElement("legend");
+  legend.className = "visually-hidden";
+  legend.textContent = "Choose a skill category";
+  choices.append(legend);
 
-  const html = `
-    <div class="skills-index-wrapper">
-      <div class="skills-cards-grid" role="region" aria-label="Technical and Product Skills Index">
-        ${skillsData.categories.map((cat, idx) => {
-          const isExplored = idx === 3;
-          const cardClass = isExplored ? "skills-card skills-card-explored" : "skills-card";
+  const panel = document.createElement("div");
+  panel.className = "kit-panel";
+  panel.setAttribute("aria-live", "polite");
+  function display(category) {
+    const story = document.createElement("p");
+    story.className = "kit-example";
+    story.textContent = category.example;
+    const list = document.createElement("ul");
+    list.className = "kit-skills";
+    list.setAttribute("aria-label", category.title);
+    for (const skill of category.skills) {
+      const item = document.createElement("li");
+      item.textContent = skill;
+      list.append(item);
+    }
+    const inventory = document.createElement("div");
+    inventory.append(list);
+    if (category.caption) {
+      const note = document.createElement("p");
+      note.className = "kit-note";
+      note.textContent = category.caption;
+      inventory.append(note);
+    }
+    panel.replaceChildren(story, inventory);
+  }
 
-          return `
-            <div class="${cardClass}" id="skill-card-${escapeHtml(cat.id)}">
-              <!-- Card Header -->
-              <div class="skills-card-header">
-                <h3 class="skills-card-title">${escapeHtml(cat.title)}</h3>
-              </div>
-
-              <!-- Skills Body (Inline text flow with middle dots) -->
-              <p class="skills-card-body">
-                ${cat.skills.map((skill, sIdx) => {
-                  const isLast = sIdx === cat.skills.length - 1;
-                  return `<span class="skill-name">${escapeHtml(skill)}</span>${isLast ? '' : '<span class="skill-sep" aria-hidden="true"> · </span>'}`;
-                }).join('')}
-              </p>
-
-              ${cat.caption ? `
-                <p class="skills-exploration-caption">${escapeHtml(cat.caption)}</p>
-              ` : ''}
-            </div>
-          `;
-        }).join('')}
-      </div>
-    </div>
-  `;
-
-  mount.innerHTML = html;
+  for (const [index, category] of skillsData.categories.entries()) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "skill-category";
+    input.checked = index === 0;
+    input.addEventListener("change", () => display(category));
+    const item = document.createElement("span");
+    item.className = "kit-item";
+    const art = document.createElement("img");
+    art.src = "assets/images/skills-" + category.illustration + ".webp";
+    art.alt = "";
+    art.loading = "lazy";
+    const name = document.createElement("span");
+    name.textContent = category.title;
+    item.append(art, name);
+    label.append(input, item);
+    choices.append(label);
+  }
+  display(skillsData.categories[0]);
+  mount.replaceChildren(choices, panel);
 }
 
-function escapeHtml(str) {
-  if (typeof str !== "string") return "";
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
+renderSkillsIndex();
