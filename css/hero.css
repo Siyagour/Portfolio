@@ -180,3 +180,34 @@
   .star-note summary::before { left: -64px; top: 28px; margin: 0; }
   .star-answer { margin-top: 1rem; }
 }
+.section-home {
+  isolation: isolate;
+  background: #102c36 url("../assets/images/blue-hour.webp") center 60% / cover no-repeat;
+  min-height: clamp(540px, 82svh, 810px);
+  padding-block: calc(var(--nav-height) + 3rem) 5rem;
+}
+.section-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #041b27c7, #09253280 43%, transparent 70%);
+}
+.hero-composition { max-width: none; }
+.hero-name-slot { width: min(55%, 580px); }
+.hero-name-slot img { width: 100%; max-width: none; }
+.hero-intro { max-width: min(50%, 49ch); font-size: clamp(1.05rem, 1.45vw, 1.3rem); color: #f1eee4; }
+.star-note summary { position: static; }
+.star-note summary::before { left: 88.08%; top: 0; margin-top: 15.77%; }
+.star-answer { background: #0b2330f2; }
+.hero-actions .btn-primary { background: #ffd29a; border-color: #ffd29a; color: #292218; }
+.hero-actions .btn-primary:hover { background: #ffe1b9; }
+.hero-actions .btn-secondary { background: #0a2432b3; border-color: #96acaa; }
+@media (max-width: 640px) {
+  .section-home { min-height: auto; padding-block: calc(var(--nav-height) + 8rem) 2.8rem; background-position: 75% top; }
+  .section-home::before { background: linear-gradient(0deg, #08202af5 0%, #08202ae6 49%, #08202a22 85%); }
+  .hero-name-slot { width: 100%; max-width: 440px; margin-bottom: .65rem; }
+  .hero-intro { max-width: 44ch; }
+  .hero-actions { flex-direction: row; gap: .7rem; }
+  .hero-actions .btn { width: auto; }
+}

@@ -76,7 +76,6 @@ function renderMissionDetails(item) {
     <details class="mission-log-entry" id="${escapeHTML(item.id.toLowerCase())}">
       <summary class="mission-log-summary">
         <div class="summary-left">
-          <span class="mission-code-num">${escapeHTML(item.entryNumber)}</span>
           <div class="summary-titles">
             <h3 class="mission-event-title">${escapeHTML(item.eventName)}</h3>
             <span class="mission-project-meta">${escapeHTML(item.project)} · ${teamLabel}</span>
@@ -100,7 +99,7 @@ function renderMissionDetails(item) {
             <span class="meta-value">${stageLabel} · ${domainStatement}</span>
           </div>
           <div class="mission-meta-item">
-            <span class="meta-label">Verified Role</span>
+            <span class="meta-label">My role</span>
             <span class="meta-value">${escapeHTML(item.role)}</span>
           </div>
         </div>
@@ -108,7 +107,7 @@ function renderMissionDetails(item) {
         ${taglineHTML}
 
         <div class="mission-contributions-section">
-          <h4 class="contributions-heading">Verified Contributions</h4>
+          <h4 class="contributions-heading">My contributions</h4>
           <ul class="contributions-list">
             ${contributionsHTML}
           </ul>

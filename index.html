@@ -125,8 +125,10 @@
           <div class="phase-choices" role="group" aria-label="Choose a project"></div>
           <div class="phase-preview">
             <div aria-live="polite" aria-atomic="true">
+              <p id="preview-category"></p>
               <h3 id="preview-name"></h3>
               <p id="preview-description"></p>
+              <p id="preview-role"></p>
             </div>
             <button class="orbit-open" type="button" aria-haspopup="dialog">Open project ↗</button>
           </div>
@@ -139,9 +141,7 @@
             <form method="dialog"><button autofocus>← Back to projects</button></form>
             <article id="computer-content"></article>
           </div>
-          <div class="computer-hardware" aria-hidden="true"><i></i><b></b></div>
         </div>
-        <div class="computer-keyboard" aria-hidden="true"></div>
       </dialog>
     </section>
 
@@ -149,7 +149,6 @@
     <section id="skills" class="section" aria-label="Skills">
       <div class="wrap">
         <div class="section-header skills-header">
-          <span class="section-eyebrow">SKILLS INDEX</span>
           <h2 class="section-title">Skills</h2>
         </div>
 
@@ -208,11 +207,7 @@
     <section id="hackathons" class="section" aria-label="Hackathons">
       <div class="wrap">
         <div class="section-header">
-          <span class="section-eyebrow">Hackathons</span>
           <h2 class="section-title">Hackathons</h2>
-          <p class="section-subtitle">
-            Compact mission-log entries of hackathon standings and leadership outcomes.
-          </p>
         </div>
         <div id="missions-mount">
           <!-- Populated by js/hackathons.js from data/mission-logs.js -->

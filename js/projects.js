@@ -15,6 +15,8 @@ function element(tag, text) {
 
 function selectProject(project) {
   selected = project;
+  document.querySelector("#preview-category").textContent = project.category;
+  document.querySelector("#preview-role").textContent = project.roles.join(" · ");
   document.querySelector("#preview-name").textContent = project.title;
   document.querySelector("#preview-description").textContent = project.preview;
   for (const button of orbit.children) {
@@ -29,7 +31,8 @@ for (const project of projectsData) {
   const moon = element("span", "");
   moon.className = "phase-moon";
   moon.setAttribute("aria-hidden", "true");
-  button.append(moon, element("span", project.title.split(" (")[0]));
+  const phase = element("small", project.phaseName);
+  button.append(moon, phase, element("span", project.title.split(" (")[0]));
   button.addEventListener("click", () => selectProject(project));
   orbit.append(button);
 }
