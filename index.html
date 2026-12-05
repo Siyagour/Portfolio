@@ -66,13 +66,8 @@
               <img src="assets/vectors/constellation.svg" alt="" aria-hidden="true" class="constellation-svg"
                 width="540" height="104">
             </h1>
-            <details class="star-note">
-              <summary><span>Ask me a question ↗</span></summary>
-              <div class="star-answer">
-                <strong>What do you do when you don’t know where to start?</strong>
-                <p>I usually sketch what I think I mean. It’s easier to spot the question I should’ve asked once the idea is on paper.</p>
-              </div>
-            </details>
+            <button class="star-question" type="button" aria-controls="star-answer">Ask me a question ↗</button>
+            <div id="star-answer" aria-live="polite" aria-atomic="true"></div>
           </div>
           <p class="hero-intro">Hi, I’m Siya. I study computer science, and I’m still exploring where I want to take it. I like asking questions, making sense of messy ideas, and figuring things out with people.</p>
 
@@ -81,6 +76,7 @@
             <a href="#contact" class="btn btn-secondary">Contact</a>
           </div>
         </div>
+        <img class="mars-doodle" src="assets/images/mars-desk.webp" alt="An astronaut sitting on Mars, typing at a little desktop computer." width="800" height="516">
       </div>
     </section>
 
@@ -119,7 +115,7 @@
       <div class="wrap">
         <div class="section-header">
           <h2 class="section-title">Projects</h2>
-          <p class="section-subtitle">Choose a moon to explore my work.</p>
+          <p class="section-subtitle">Choose a moon to explore my work. The trail continues as I build more.</p>
         </div>
         <div class="project-orbit">
           <div class="phase-choices" role="group" aria-label="Choose a project"></div>

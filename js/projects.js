@@ -38,46 +38,67 @@ for (const project of projectsData) {
 }
 selectProject(projectsData.find(project => project.id === "satquery-ai"));
 
-function disclosure(label, nodes) {
-  const details = document.createElement("details");
-  details.append(element("summary", label), ...nodes);
-  return details;
+function projectLink(link) {
+  const anchor = element("a", link.label + " ↗");
+  anchor.href = link.url;
+  anchor.target = "_blank";
+  anchor.rel = "noopener noreferrer";
+  return anchor;
 }
 
 function showDetails(project) {
   const heading = element("h3", project.title);
   heading.id = "computer-title";
-  const status = element("p", project.phaseName + " · " + project.status);
-  status.className = "screen-status";
-  content.replaceChildren(status, heading, element("p", project.tagline));
-  const role = element("strong", project.roles.join(" · "));
-  content.append(role);
-  if (project.team) content.append(element("p", project.team));
+  const subtitle = element("p", project.preview);
+  subtitle.className = "screen-deck";
+  const phase = element("p", project.phaseName + " / " + project.status);
+  phase.className = "screen-status";
 
-  for (const link of project.links) {
-    const anchor = element("a", link.label + " ↗");
-    anchor.href = link.url;
-    anchor.target = "_blank";
-    anchor.rel = "noopener noreferrer";
-    if (link.type === "video") {
-      const videoId = new URL(link.url).pathname.slice(1);
-      const poster = document.createElement("img");
-      poster.alt = "";
-      poster.src = "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/hqdefault.jpg";
-      poster.addEventListener("error", () => poster.remove());
-      anchor.prepend(poster);
-    }
-    content.append(anchor);
+  const overview = element("div", "");
+  overview.append(element("p", project.tagline));
+  if (project.achievement) {
+    const result = element("p", project.achievement);
+    result.className = "project-result";
+    overview.append(result);
+  }
+  if (project.links.length) {
+    const links = element("div", "");
+    links.className = "screen-links";
+    links.append(...project.links.map(projectLink));
+    overview.append(links);
   }
 
-  const highlights = document.createElement("ul");
+  const role = element("div", "");
+  role.append(element("strong", project.roles.join(" · ")));
+  if (project.team) role.append(element("p", project.team));
+  const highlights = element("ul", "");
   for (const item of project.highlights) highlights.append(element("li", item));
-  content.append(disclosure("My contribution", [highlights]));
-  const overview = [element("p", project.summary), element("p", project.category)];
-  if (project.stack.length) overview.push(element("p", project.stack.join(" · ")));
-  if (project.datasets) overview.push(element("p", "Data sources: " + project.datasets));
-  content.append(disclosure("How it works", overview));
-  if (project.achievement) content.append(element("p", project.achievement));
+  role.append(highlights);
+
+  const build = element("div", "");
+  build.append(element("strong", project.category), element("p", project.summary));
+  if (project.stack.length) build.append(element("p", project.stack.join(" · ")));
+  if (project.datasets) build.append(element("p", "Data sources: " + project.datasets));
+
+  const navigation = element("fieldset", "");
+  navigation.className = "screen-pages";
+  const legend = element("legend", "Project pages");
+  legend.className = "visually-hidden";
+  navigation.append(legend);
+  const page = element("div", "");
+  page.className = "screen-page";
+  for (const [label, body] of [["Overview", overview], ["My role", role], ["The build", build]]) {
+    const control = element("label", "");
+    const option = document.createElement("input");
+    option.type = "radio";
+    option.name = "project-page";
+    option.checked = body === overview;
+    option.addEventListener("change", () => page.replaceChildren(body));
+    control.append(option, element("span", label));
+    navigation.append(control);
+  }
+  page.append(overview);
+  content.replaceChildren(phase, heading, subtitle, navigation, page);
 }
 
 openButton.addEventListener("click", () => {

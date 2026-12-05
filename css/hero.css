@@ -1,80 +1,45 @@
-/**
- * Hero Section Styles
- * Typography-led composition, balanced negative space, responsive scaling, and zero slop.
- */
-
-/* ==========================================================================
-   Hero Composition & Layout
-   ========================================================================== */
+.section-home {
+  background: radial-gradient(ellipse at 77% 71%, #34454a, transparent 48%), linear-gradient(125deg, #0f2837, #163440 62%, #273940);
+  min-height: clamp(480px, 72svh, 680px);
+  padding-block: calc(var(--nav-height) + 2rem) 4rem;
+}
 .hero-wrap {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
   align-items: center;
-  width: 100%;
 }
-
-.hero-composition {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 860px;
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
+.hero-name-slot { position: relative; max-width: 560px; margin-bottom: 1rem; }
+.hero-name { line-height: 1; }
+.constellation-svg { display: block; width: 100%; height: auto; }
+.star-question {
+  min-height: 44px;
+  color: #f6cf97;
+  font: italic 1.05rem Georgia, serif;
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
-
-/* ==========================================================================
-   Hero Typography Hierarchy
-   - Siya Gour constellation lettering is the dominant visual anchor
-   - Clear distinction between name, descriptor, and statement
-   ========================================================================== */
-.hero-name-slot {
-  width: 100%;
-  margin-bottom: var(--space-4);
+.star-question::before {
+  content: "✦";
+  position: absolute;
+  left: 88.08%;
+  top: 0;
+  margin-top: 15.77%;
+  transform: translate(-50%, -50%);
+  font-style: normal;
+  text-shadow: 0 0 12px #f2b454;
 }
-
-.hero-name {
-  margin: 0;
-  padding: 0;
-  line-height: 1;
+#star-answer:not(:empty) {
+  max-width: 48ch;
+  margin-block: .35rem 1rem;
+  border-left: 2px solid #e2b47a;
+  padding-left: 1rem;
+  color: #fff0d9;
 }
-
-.constellation-svg {
-  width: 100%;
-  max-width: 540px;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
-
-.hero-descriptor {
-  font-family: var(--font-mono);
-  font-size: clamp(var(--text-sm), 1.6vw, var(--text-md));
-  font-weight: 400;
-  color: var(--color-text-secondary);
-  letter-spacing: var(--tracking-wide);
-  line-height: var(--leading-normal);
-  margin-bottom: var(--space-6);
-}
-
-.hero-intro {
-  font-size: clamp(var(--text-base), 1.25vw, var(--text-md));
-  color: var(--color-text-secondary);
-  line-height: var(--leading-relaxed);
-  max-width: 680px;
-  margin-bottom: var(--space-8);
-}
-
-/* ==========================================================================
-   Hero Action Buttons
-   ========================================================================== */
-.hero-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-}
-
+#star-answer p { margin-top: .3rem; color: #d6e1df; }
+.hero-intro { max-width: 48ch; font-size: clamp(1.05rem, 1.45vw, 1.3rem); color: #f1eee4; line-height: 1.6; margin-bottom: 1.5rem; }
+.hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+.mars-doodle { width: min(100%, 355px); height: auto; justify-self: center; }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -117,97 +82,12 @@
   background-color: rgba(255, 255, 255, 0.03);
 }
 
-/* ==========================================================================
-   Responsive Adaptations
-   ========================================================================== */
-@media (max-width: 768px) {
-  .hero-composition {
-    max-width: 100%;
-  }
 
-  .constellation-svg {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero-actions {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .btn {
-    width: 100%;
-  }
-}
-.hero-name-slot {
-  position: relative;
-  max-width: 540px;
-  margin-bottom: 1.25rem;
-}
-
-.star-note summary {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  min-height: 44px;
-  cursor: pointer;
-  font: italic 1.05rem Georgia, serif;
-  color: #f4cd90;
-}
-.star-note summary::-webkit-details-marker { display: none; }
-.star-note summary::before {
-  content: "✦";
-  position: absolute;
-  left: 88.08%;
-  top: 0;
-  margin-top: 15.77%;
-  transform: translate(-50%, -50%);
-  padding: 12px;
-  font: 18px Georgia, serif;
-  text-shadow: 0 0 12px #f2b454;
-}
-.star-note summary span { text-decoration: underline; text-underline-offset: 5px; }
-.star-answer {
-  max-width: 51ch;
-  padding: 1rem 1.2rem;
-  border-left: 2px solid #e1ba80;
-  background: #171718;
-}
-.star-answer p { color: var(--color-text-secondary); margin-top: .4rem; }
-@media (min-width: 900px) {
-  .star-note summary { position: absolute; left: 100%; top: 55%; white-space: nowrap; }
-  .star-note summary::before { left: -64px; top: 28px; margin: 0; }
-  .star-answer { margin-top: 1rem; }
-}
-.section-home {
-  isolation: isolate;
-  background: #102c36 url("../assets/images/blue-hour.webp") center 60% / cover no-repeat;
-  min-height: clamp(540px, 82svh, 810px);
-  padding-block: calc(var(--nav-height) + 3rem) 5rem;
-}
-.section-home::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, #041b27c7, #09253280 43%, transparent 70%);
-}
-.hero-composition { max-width: none; }
-.hero-name-slot { width: min(55%, 580px); }
-.hero-name-slot img { width: 100%; max-width: none; }
-.hero-intro { max-width: min(50%, 49ch); font-size: clamp(1.05rem, 1.45vw, 1.3rem); color: #f1eee4; }
-.star-note summary { position: static; }
-.star-note summary::before { left: 88.08%; top: 0; margin-top: 15.77%; }
-.star-answer { background: #0b2330f2; }
 .hero-actions .btn-primary { background: #ffd29a; border-color: #ffd29a; color: #292218; }
 .hero-actions .btn-primary:hover { background: #ffe1b9; }
 .hero-actions .btn-secondary { background: #0a2432b3; border-color: #96acaa; }
 @media (max-width: 640px) {
-  .section-home { min-height: auto; padding-block: calc(var(--nav-height) + 8rem) 2.8rem; background-position: 75% top; }
-  .section-home::before { background: linear-gradient(0deg, #08202af5 0%, #08202ae6 49%, #08202a22 85%); }
-  .hero-name-slot { width: 100%; max-width: 440px; margin-bottom: .65rem; }
-  .hero-intro { max-width: 44ch; }
-  .hero-actions { flex-direction: row; gap: .7rem; }
-  .hero-actions .btn { width: auto; }
+  .section-home { min-height: auto; padding-block: calc(var(--nav-height) + 1.75rem) 2rem; }
+  .hero-wrap { grid-template-columns: 1fr; gap: 1rem; }
+  .mars-doodle { width: min(52%, 205px); justify-self: end; }
 }

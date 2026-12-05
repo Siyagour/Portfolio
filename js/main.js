@@ -4,6 +4,7 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initQuestions();
   initNavbarScroll();
   initMobileNav();
   initScrollSpy();
@@ -119,4 +120,25 @@ function initFooterYear() {
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+}
+
+function initQuestions() {
+  const questions = [
+    ["What do you do when you don’t know where to start?", "I sketch what I think I mean. It’s easier to spot the question I should’ve asked once the idea is on paper."],
+    ["What makes you change your mind?", "Hearing someone explain where they got stuck. They often notice something I missed when I was sketching the idea."],
+    ["What kind of team do you enjoy?", "One where it’s okay to share a half-formed idea. I like figuring things out with someone who sees the problem differently."],
+    ["What do you want to get better at?", "Turning a good question into something someone can actually use. I’m still exploring where that takes me."]
+  ];
+  const trigger = document.querySelector(".star-question");
+  const answer = document.querySelector("#star-answer");
+  let next = 0;
+  trigger.addEventListener("click", () => {
+    const [question, reply] = questions[next];
+    const title = document.createElement("strong");
+    const paragraph = document.createElement("p");
+    title.textContent = question;
+    paragraph.textContent = reply;
+    answer.replaceChildren(title, paragraph);
+    next = (next + 1) % questions.length;
+  });
 }
