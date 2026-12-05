@@ -140,3 +140,43 @@
     width: 100%;
   }
 }
+.hero-name-slot {
+  position: relative;
+  max-width: 540px;
+  margin-bottom: 1.25rem;
+}
+
+.star-note summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  cursor: pointer;
+  font: italic 1.05rem Georgia, serif;
+  color: #f4cd90;
+}
+.star-note summary::-webkit-details-marker { display: none; }
+.star-note summary::before {
+  content: "✦";
+  position: absolute;
+  left: 88.08%;
+  top: 0;
+  margin-top: 15.77%;
+  transform: translate(-50%, -50%);
+  padding: 12px;
+  font: 18px Georgia, serif;
+  text-shadow: 0 0 12px #f2b454;
+}
+.star-note summary span { text-decoration: underline; text-underline-offset: 5px; }
+.star-answer {
+  max-width: 51ch;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid #e1ba80;
+  background: #171718;
+}
+.star-answer p { color: var(--color-text-secondary); margin-top: .4rem; }
+@media (min-width: 900px) {
+  .star-note summary { position: absolute; left: 100%; top: 55%; white-space: nowrap; }
+  .star-note summary::before { left: -64px; top: 28px; margin: 0; }
+  .star-answer { margin-top: 1rem; }
+}

@@ -15,6 +15,7 @@
 export const projectsData = [
   {
     id: "finwise",
+    preview: "Keep track of spending and shared expenses.",
     phaseOrder: 1,
     phaseCode: "PHASE 01 · NEW MOON",
     phaseName: "New Moon",
@@ -43,6 +44,7 @@ export const projectsData = [
   },
   {
     id: "satquery-ai",
+    preview: "Ask a satellite image a question.",
     phaseOrder: 2,
     phaseCode: "PHASE 02 · WAXING CRESCENT",
     phaseName: "Waxing Crescent",
@@ -97,6 +99,7 @@ export const projectsData = [
   },
   {
     id: "bachat-saathi",
+    preview: "Start a savings habit with a missed call.",
     phaseOrder: 3,
     phaseCode: "PHASE 03 · FIRST QUARTER",
     phaseName: "First Quarter",
@@ -132,6 +135,7 @@ export const projectsData = [
   },
   {
     id: "floodsafe",
+    preview: "Explore flood planning on an interactive map.",
     phaseOrder: 4,
     phaseCode: "PHASE 04 · WAXING GIBBOUS",
     phaseName: "Waxing Gibbous",

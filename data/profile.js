@@ -8,12 +8,11 @@
  */
 export const profileData = {
   name: "Siya Gour",
-  title: "Computer Science Student | Aspiring Technical Product Manager",
+  title: "Computer Science Student",
   subtitle: "2nd-Year BTech Computer Science",
-  intro:
-    "I'm a computer science student interested in how technology can solve real-world problems and make a meaningful difference in people's lives.\n\nI enjoy exploring ideas, understanding people and thinking about how those ideas can become useful products.\n\nCurrently exploring AI/ML, product thinking and the intersection of technology and human experience.",
+  intro: "Hi, I’m Siya. I study computer science, and I’m still exploring where I want to take it. I like asking questions, making sense of messy ideas, and figuring things out with people.",
   closingStatement: "Still exploring. Always building.",
-  closingNote: "Open to technical product management internships, AI/ML initiatives, and student collaborations.",
+  closingNote: "Open to internships, AI/ML initiatives, and student collaborations.",
   contact: {
     linkedin: {
       label: "LinkedIn",
