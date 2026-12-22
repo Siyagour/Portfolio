@@ -6,8 +6,8 @@
  * 2. Waxing Crescent (SatQuery AI)
  * 3. First Quarter (Bachat Saathi)
  * 4. Waxing Gibbous (Floodsafe - In Progress)
- * 5. Full Moon (Locked - Future Projects)
- * 6. Waning Gibbous (Locked - Future Projects)
+ * 5. Full Moon (ZeroLeak)
+ * 6. Waning Gibbous (Neighborly)
  * 7. Third Quarter / Last Quarter (Locked - Future Projects)
  * 8. Waning Crescent (Locked - Future Projects)
  */
@@ -62,22 +62,20 @@ export const lunarPhases = [
     id: "full-moon",
     name: "Full Moon",
     symbol: "🌕",
-    projectId: null,
-    isAvailable: false,
-    isLocked: true,
-    label: "Locked Phase",
-    sublabel: "FUTURE PROJECT"
+    projectId: "zeroleak",
+    isAvailable: true,
+    label: "ZeroLeak",
+    sublabel: "Hide sensitive details before they reach an AI chat."
   },
   {
     order: 6,
     id: "waning-gibbous",
     name: "Waning Gibbous",
     symbol: "🌖",
-    projectId: null,
-    isAvailable: false,
-    isLocked: true,
-    label: "Locked Phase",
-    sublabel: "FUTURE PROJECT"
+    projectId: "neighborly",
+    isAvailable: true,
+    label: "Neighborly",
+    sublabel: "Find skilled help nearby."
   },
   {
     order: 7,

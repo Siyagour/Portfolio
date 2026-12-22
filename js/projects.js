@@ -2,8 +2,8 @@ import { projectsData } from "../data/projects.js";
 
 const orbit = document.querySelector(".phase-choices");
 const modal = document.querySelector("#project-modal");
-const content = document.querySelector("#computer-content");
-const screen = modal.querySelector(".computer-screen");
+const content = document.querySelector("#project-content");
+const cornerMoon = modal.querySelector(".phase-moon");
 const openButton = document.querySelector(".orbit-open");
 let selected;
 
@@ -19,7 +19,7 @@ function selectProject(project) {
   document.querySelector("#preview-role").textContent = project.roles.join(" · ");
   document.querySelector("#preview-name").textContent = project.title;
   document.querySelector("#preview-description").textContent = project.preview;
-  for (const button of orbit.children) {
+  for (const button of orbit.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.projectId === project.id));
   }
 }
@@ -30,6 +30,7 @@ for (const project of projectsData) {
   button.dataset.projectId = project.id;
   const moon = element("span", "");
   moon.className = "phase-moon";
+  moon.dataset.phase = project.phaseOrder;
   moon.setAttribute("aria-hidden", "true");
   button.append(moon, element("span", project.title.split(" (")[0]));
   button.addEventListener("click", () => selectProject(project));
@@ -46,64 +47,53 @@ function projectLink(link) {
 }
 
 function showDetails(project) {
+  cornerMoon.dataset.phase = project.phaseOrder;
+  content.replaceChildren();
+  if (project.screenshot) {
+    const image = document.createElement("img");
+    image.alt = project.screenshotAlt || project.title;
+    image.onerror = () => image.remove();
+    image.src = project.screenshot;
+    content.append(image);
+  }
+
   const heading = element("h3", project.title);
-  heading.id = "computer-title";
-  const subtitle = element("p", project.preview);
-  subtitle.className = "screen-deck";
-  const status = element("p", project.status);
-  status.className = "screen-status";
+  heading.id = "project-title";
+  content.append(heading);
+  if (project.preview) content.append(element("p", project.preview));
 
-  const overview = element("div", "");
-  overview.append(element("p", project.tagline));
-  if (project.achievement) {
-    const result = element("p", project.achievement);
-    result.className = "project-result";
-    overview.append(result);
-  }
-  if (project.links.length) {
-    const links = element("div", "");
-    links.className = "screen-links";
-    links.append(...project.links.map(projectLink));
-    overview.append(links);
+  function addSection(title, ...items) {
+    const nodes = items.filter(Boolean);
+    if (!nodes.length) return;
+    const section = document.createElement("section");
+    section.append(element("h4", title), ...nodes);
+    content.append(section);
   }
 
-  const role = element("div", "");
-  role.append(element("strong", project.roles.join(" · ")));
-  if (project.team) role.append(element("p", project.team));
-  const highlights = element("ul", "");
-  for (const item of project.highlights) highlights.append(element("li", item));
-  role.append(highlights);
+  const paragraph = text => text && element("p", text);
+  addSection("Result", paragraph(project.achievement), paragraph(project.status));
 
-  const build = element("div", "");
-  build.append(element("strong", project.category), element("p", project.summary));
-  if (project.stack.length) build.append(element("p", project.stack.join(" · ")));
-  if (project.datasets) build.append(element("p", "Data sources: " + project.datasets));
+  const highlights = document.createElement("ul");
+  for (const item of project.highlights.filter(Boolean)) highlights.append(element("li", item));
+  addSection("My role", paragraph(project.roles.join(" · ")), paragraph(project.team),
+    highlights.childElementCount && highlights);
 
-  const navigation = element("fieldset", "");
-  navigation.className = "screen-pages";
-  const legend = element("legend", "Project pages");
-  legend.className = "visually-hidden";
-  navigation.append(legend);
-  const page = element("div", "");
-  page.className = "screen-page";
-  for (const [label, body] of [["Overview", overview], ["My role", role], ["The build", build]]) {
-    const control = element("label", "");
-    const option = document.createElement("input");
-    option.type = "radio";
-    option.name = "project-page";
-    option.checked = body === overview;
-    option.addEventListener("change", () => page.replaceChildren(body));
-    control.append(option, element("span", label));
-    navigation.append(control);
+  addSection("How it was built", paragraph(project.summary), paragraph(project.stack.join(" · ")),
+    project.datasets && paragraph("Data sources: " + project.datasets));
+
+  const links = project.links.filter(link => link.url && link.label);
+  if (links.length) {
+    const group = document.createElement("div");
+    group.className = "project-links";
+    group.append(...links.map(projectLink));
+    addSection("Links", group);
   }
-  page.append(overview);
-  content.replaceChildren(status, heading, subtitle, navigation, page);
 }
 
 openButton.addEventListener("click", () => {
   showDetails(selected);
   modal.showModal();
-  screen.scrollTop = 0;
+  content.scrollTop = 0;
 });
 
 modal.addEventListener("click", event => {

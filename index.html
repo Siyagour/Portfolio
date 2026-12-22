@@ -119,7 +119,13 @@
           <p class="section-subtitle">Choose a moon to explore my work. The trail continues as I build more.</p>
         </div>
         <div class="project-orbit">
-          <div class="phase-choices" role="group" aria-label="Choose a project"></div>
+          <div class="phase-choices" role="group" aria-label="Choose a project">
+            <svg class="orbit-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="orbit-wide" d="M8.33 100 Q50 -108.33 91.67 100"/>
+              <path class="orbit-medium" d="M16.67 0 Q50 -12 83.33 0 C106 10 104 60 80 62 S-4 60 16.67 100 Q50 88 83.33 100"/>
+              <path class="orbit-small" d="M25 0 Q50 -18 75 0 C106 12 105 60 76 62 S-6 60 25 100 Q50 82 75 100 C106 112 105 160 76 162 S-6 160 25 200 Q50 182 75 200"/>
+            </svg>
+          </div>
           <div class="phase-preview">
             <div aria-live="polite" aria-atomic="true">
               <p id="preview-category"></p>
@@ -132,13 +138,12 @@
         </div>
       </div>
 
-      <dialog class="computer" id="project-modal" aria-labelledby="computer-title">
-        <div class="computer-case">
-          <div class="computer-screen">
-            <form method="dialog"><button autofocus>← Back to projects</button></form>
-            <article id="computer-content"></article>
-          </div>
-        </div>
+      <dialog id="project-modal" aria-labelledby="project-title">
+        <form method="dialog" class="project-toolbar">
+          <span class="phase-moon" aria-hidden="true"></span>
+          <button autofocus>Close <span aria-hidden="true">×</span></button>
+        </form>
+        <article id="project-content"></article>
       </dialog>
     </section>
 

@@ -11,6 +11,8 @@
  *   2. Waxing Crescent  -> SatQuery AI
  *   3. First Quarter    -> Bachat Saathi
  *   4. Waxing Gibbous   -> Floodsafe [In Progress]
+ *   5. Full Moon        -> ZeroLeak
+ *   6. Waning Gibbous   -> Neighborly
  */
 export const projectsData = [
   {
@@ -135,6 +137,8 @@ export const projectsData = [
   },
   {
     id: "floodsafe",
+    screenshot: "assets/images/floodsafe.png",
+    screenshotAlt: "Floodsafe’s evacuation planning map of Udaipur with shelter and flood controls.",
     preview: "Explore flood planning on an interactive map.",
     phaseOrder: 4,
     phaseCode: "PHASE 04 · WAXING GIBBOUS",
@@ -179,6 +183,38 @@ export const projectsData = [
         url: "https://floodsafe-overview.vercel.app/",
         type: "documentation"
       }
+    ]
+  },
+  {
+    id: "zeroleak",
+    title: "ZeroLeak",
+    phaseOrder: 5,
+    phaseCode: "PHASE 05 · FULL MOON",
+    phaseName: "Full Moon",
+    preview: "Hide sensitive details before they reach an AI chat.",
+    summary: "A Chrome extension designed to detect and mask private information in prompts. Built by a team of two.",
+    status: "",
+    roles: [],
+    highlights: [],
+    stack: ["Chrome Extension", "React", "Vite", "Firebase AI Logic"],
+    links: [
+      { label: "ZeroLeak", url: "https://zeroleak-hybrid-26.web.app", type: "external" }
+    ]
+  },
+  {
+    id: "neighborly",
+    title: "Neighborly",
+    phaseOrder: 6,
+    phaseCode: "PHASE 06 · WANING GIBBOUS",
+    phaseName: "Waning Gibbous",
+    preview: "Find skilled help nearby.",
+    summary: "An Android app connecting people with local workers such as electricians, plumbers and tutors, with fare estimates, slot booking and OTP job verification.",
+    status: "",
+    roles: [],
+    highlights: [],
+    stack: ["Kotlin", "Jetpack Compose", "Material 3", "Room"],
+    links: [
+      { label: "GitHub", url: "https://github.com/Siyagour/Neighborly", type: "external" }
     ]
   }
 ];
