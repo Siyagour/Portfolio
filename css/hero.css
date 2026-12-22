@@ -17,6 +17,13 @@
 .hero-composition { max-width: 49%; }
 .hero-name-slot { position: relative; max-width: 560px; margin-bottom: 1rem; }
 .hero-name { line-height: 1; }
+.hero-subtitle {
+  margin-top: .5rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: #bbbbbb;
+  text-wrap: balance;
+}
 .constellation-svg { display: block; width: 100%; height: auto; }
 .star-question {
   min-height: 44px;
