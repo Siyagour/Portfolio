@@ -125,10 +125,9 @@ function initFooterYear() {
 function initQuestions() {
   const questions = [
     ["Why space?", "Because of the mystery of what’s out there. Kalpana Chawla and Sunita Williams first made me dream of becoming an astronaut, and Neil Armstrong’s first step on the Moon made me want to experience space for myself. My path led to computer science, but the wonder came with me. I’m still amazed by how far space technology has come, and I hope to work with ISRO or NASA someday."],
-    ["What do you do when you don’t know where to start?", "I sketch what I think I mean. It’s easier to spot the question I should’ve asked once the idea is on paper."],
-    ["What makes you change your mind?", "Hearing someone explain where they got stuck. They often notice something I missed when I was sketching the idea."],
-    ["What kind of team do you enjoy?", "One where it’s okay to share a half-formed idea. I like figuring things out with someone who sees the problem differently."],
-    ["What do you want to get better at?", "Turning a good question into something someone can actually use. I’m still exploring where that takes me."]
+    ["What can you lose track of time doing?", "Reading articles, doodling, and thinking about how to make something better. Give me a real-life problem and I’ll happily keep turning it over."],
+    ["What are you proud of?", "Leading a team of six that stayed united, coordinated well and worked without disputes. Among my projects, it’s Floodsafe, because the idea started with me. I’m also fond of Neighborly, since it could help people in real life."],
+    ["What do you keep wondering about?", "How we can use fast-growing technology, especially AI, to solve real problems and make the world a better place."]
   ];
   const trigger = document.querySelector(".star-question");
   const answer = document.querySelector("#star-answer");

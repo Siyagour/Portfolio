@@ -5,7 +5,7 @@
  * - Asymmetric two-column grid on desktop (40% / 60%)
  * - Left column: Understated heading ("Who is she?") and expressive, larger subheading with deliberate line breaks
  * - Right column: Subtle vertical divider and comfortable 3-paragraph body
- * - Editorial footer: Restrained typographic focus line (AI / ML · PRODUCT THINKING · HUMAN EXPERIENCE)
+ * - Editorial footer: Restrained typographic focus line
  * - Clean mobile stacking with subtle horizontal transition divider
  * - Zero cards, zero background fills, zero icons, zero slop
  */
@@ -56,7 +56,7 @@
    ========================================================================== */
 .about-col-right {
   border-left: 1px solid var(--border-subtle);
-  padding-left: clamp(var(--space-8), 4vw, var(--space-14));
+  padding-left: clamp(var(--space-8), 4vw, var(--space-12));
   display: flex;
   flex-direction: column;
   justify-content: flex-start;

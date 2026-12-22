@@ -19,9 +19,12 @@
 .hero-name { line-height: 1; }
 .hero-subtitle {
   margin-top: .5rem;
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
   line-height: 1.5;
-  color: #bbbbbb;
+  color: #cfcfcf;
   text-wrap: balance;
 }
 .constellation-svg { display: block; width: 100%; height: auto; }
