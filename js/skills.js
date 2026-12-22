@@ -32,6 +32,23 @@ export function renderSkillsIndex() {
       note.textContent = category.caption;
       inventory.append(note);
     }
+    const projects = document.createElement("div");
+    projects.className = "kit-projects";
+    const heading = document.createElement("span");
+    heading.textContent = "Used in";
+    projects.append(heading);
+    for (const id of category.usedIn) {
+      const moon = document.querySelector(`#projects button[data-project-id="${id}"]`);
+      if (!moon) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = moon.querySelector(".phase-name").textContent;
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-controls", "project-modal");
+      button.addEventListener("click", () => moon.click());
+      projects.append(button);
+    }
+    if (projects.childElementCount > 1) inventory.append(projects);
     panel.replaceChildren(story, inventory);
   }
 
