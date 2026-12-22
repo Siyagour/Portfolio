@@ -77,7 +77,7 @@
 }
 
 .about-body p:first-child {
-  color: #D1D5DB;
+  color: #d4d4d4;
 }
 
 /* ==========================================================================
@@ -141,11 +141,11 @@
   }
 }
 .section-about {
-  background: radial-gradient(ellipse at 8% 78%, #3c3030, transparent 58%), linear-gradient(115deg, #252a32, #162832);
-  color: #e6e5df;
-  --border-subtle: #586066;
+  background: #000;
+  color: #e5e5e5;
+  --border-subtle: #5e5e5e;
 }
-.about-title { font: 600 .87rem var(--font-mono); color: #e6b380; }
-.about-subheading { max-width: 15ch; font: italic 400 clamp(2.4rem, 4.8vw, 4.7rem)/1.04 Georgia, serif; letter-spacing: -.045em; color: #ffdbaf; }
-.about-body p, .about-body p:first-child { font-size: 1.04rem; color: #d5dfdf; }
-.about-focus-line, .about-focus-line span { color: #debea0; }
+.about-title { font: 600 .87rem var(--font-mono); color: #bdbdbd; }
+.about-subheading { max-width: 15ch; font: italic 400 clamp(2.4rem, 4.8vw, 4.7rem)/1.04 Georgia, serif; letter-spacing: -.045em; color: #e1e1e1; }
+.about-body p, .about-body p:first-child { font-size: 1.04rem; color: #dcdcdc; }
+.about-focus-line, .about-focus-line span { color: #c4c4c4; }
