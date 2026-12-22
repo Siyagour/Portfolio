@@ -194,8 +194,11 @@ export const projectsData = [
     preview: "Hide sensitive details before they reach an AI chat.",
     summary: "A Chrome extension designed to detect and mask private information in prompts. Built by a team of two.",
     status: "",
-    roles: [],
-    highlights: [],
+    team: "Built with one partner for an online hackathon",
+    roles: ["Ideas", "UI/UX", "Development", "Testing"],
+    highlights: [
+      "Contributed to the ideas, interface design, development and testing."
+    ],
     stack: ["Chrome Extension", "React", "Vite", "Firebase AI Logic"],
     links: [
       { label: "ZeroLeak", url: "https://zeroleak-hybrid-26.web.app", type: "external" }
@@ -210,8 +213,11 @@ export const projectsData = [
     preview: "Find skilled help nearby.",
     summary: "An Android app connecting people with local workers such as electricians, plumbers and tutors, with fare estimates, slot booking and OTP job verification.",
     status: "",
-    roles: [],
-    highlights: [],
+    team: "Solo project",
+    roles: ["Idea", "Planning", "Implementation"],
+    highlights: [
+      "Took the app from idea to implementation on my own, using Google Antigravity to build it while new to Android development."
+    ],
     stack: ["Kotlin", "Jetpack Compose", "Material 3", "Room"],
     links: [
       { label: "GitHub", url: "https://github.com/Siyagour/Neighborly", type: "external" }
