@@ -3,40 +3,77 @@ import { projectsData } from "../data/projects.js";
 const orbit = document.querySelector(".phase-choices");
 const modal = document.querySelector("#project-modal");
 const content = document.querySelector("#project-content");
-const cornerMoon = modal.querySelector(".phase-moon");
-const openButton = document.querySelector(".orbit-open");
-let selected;
+const details = modal.querySelector(".project-details");
+const result = modal.querySelector(".project-result");
+const panelMoon = modal.querySelector(".phase-moon");
 
-function element(tag, text) {
+function element(tag, text, className) {
   const node = document.createElement(tag);
   node.textContent = text;
+  if (className) node.className = className;
   return node;
-}
-
-function selectProject(project) {
-  selected = project;
-  document.querySelector("#preview-category").textContent = project.category;
-  document.querySelector("#preview-role").textContent = project.roles.join(" · ");
-  document.querySelector("#preview-name").textContent = project.title;
-  document.querySelector("#preview-description").textContent = project.preview;
-  for (const button of orbit.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.projectId === project.id));
-  }
 }
 
 for (const project of projectsData) {
   const button = element("button", "");
   button.type = "button";
   button.dataset.projectId = project.id;
-  const moon = element("span", "");
-  moon.className = "phase-moon";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.classList.toggle("is-selected", project.id === "satquery-ai");
+  const moon = element("span", "", "phase-moon");
   moon.dataset.phase = project.phaseOrder;
   moon.setAttribute("aria-hidden", "true");
-  button.append(moon, element("span", project.title.split(" (")[0]));
-  button.addEventListener("click", () => selectProject(project));
+  const name = element("span", project.title.split(" (")[0], "phase-name");
+  const description = element("span", project.preview, "phase-description");
+  description.id = project.id + "-description";
+  button.setAttribute("aria-label", project.title);
+  button.setAttribute("aria-describedby", description.id);
+  button.append(moon, name, description);
+  const outcome = project.achievement || project.status;
+  if (outcome) {
+    const caption = element("span", outcome, "phase-result");
+    caption.id = project.id + "-result";
+    button.append(caption);
+    button.setAttribute("aria-describedby", description.id + " " + caption.id);
+  }
+
+  button.addEventListener("click", () => {
+    orbit.querySelector(".is-selected")?.classList.remove("is-selected");
+    button.classList.add("is-selected");
+    showDetails(project);
+    modal.showModal();
+    content.scrollTop = 0;
+  });
   orbit.append(button);
 }
-selectProject(projectsData.find(project => project.id === "satquery-ai"));
+
+// Follow the actual row heights as captions wrap and descriptions appear.
+const buttons = [...orbit.querySelectorAll("button")];
+function drawOrbit() {
+  const columns = Number(getComputedStyle(orbit).getPropertyValue("--columns"));
+  const width = orbit.clientWidth;
+  const x = width / (2 * columns);
+  const radius = buttons[0].firstElementChild.offsetWidth / 2;
+  let path = "";
+  for (let i = 0; i < buttons.length; i += columns) {
+    const y = buttons[i].offsetTop + radius;
+    const bend = columns === 6 ? (y - buttons[2].offsetTop - radius) * 25 / 12 : 26;
+    if (i === 0) path = `M${x} ${y}`;
+    else {
+      const gap = buttons[i].offsetTop - parseFloat(getComputedStyle(orbit).rowGap) / 2;
+      const previousY = buttons[i - columns].offsetTop + radius;
+      const edge = width + 6;
+      path += ` Q${edge} ${previousY} ${edge} ${previousY + radius}
+        V${gap - 45} Q${edge} ${gap} ${width - x} ${gap}
+        C${-x * .25} ${gap} ${-x * .25} ${y} ${x} ${y}`;
+    }
+    path += ` Q${width / 2} ${y - bend} ${width - x} ${y}`;
+  }
+  orbit.querySelector("path").setAttribute("d", path);
+}
+const orbitObserver = new ResizeObserver(drawOrbit);
+orbitObserver.observe(orbit);
+buttons.forEach(button => orbitObserver.observe(button));
 
 function projectLink(link) {
   const anchor = element("a", link.label + " ↗");
@@ -47,38 +84,44 @@ function projectLink(link) {
 }
 
 function showDetails(project) {
-  cornerMoon.dataset.phase = project.phaseOrder;
-  content.replaceChildren();
+  panelMoon.dataset.phase = project.phaseOrder;
+  details.replaceChildren();
   if (project.screenshot) {
     const image = document.createElement("img");
     image.alt = project.screenshotAlt || project.title;
     image.onerror = () => image.remove();
     image.src = project.screenshot;
-    content.append(image);
+    details.append(image);
   }
 
+  if (project.category) details.append(element("p", project.category, "project-category"));
   const heading = element("h3", project.title);
   heading.id = "project-title";
-  content.append(heading);
-  if (project.preview) content.append(element("p", project.preview));
+  details.append(heading);
+  if (project.preview) details.append(element("p", project.preview));
 
   function addSection(title, ...items) {
     const nodes = items.filter(Boolean);
     if (!nodes.length) return;
     const section = document.createElement("section");
     section.append(element("h4", title), ...nodes);
-    content.append(section);
+    details.append(section);
   }
 
   const paragraph = text => text && element("p", text);
-  addSection("Result", paragraph(project.achievement), paragraph(project.status));
+  result.replaceChildren();
+  const outcome = project.achievement || project.status;
+  if (outcome) result.append(element("p", outcome));
+  if (project.achievement && project.status) result.append(element("small", project.status));
 
-  const highlights = document.createElement("ul");
+  const highlights = element("ul", "", "role-orbit");
   for (const item of project.highlights.filter(Boolean)) highlights.append(element("li", item));
   addSection("My role", paragraph(project.roles.join(" · ")), paragraph(project.team),
     highlights.childElementCount && highlights);
 
-  addSection("How it was built", paragraph(project.summary), paragraph(project.stack.join(" · ")),
+  const stack = element("ul", "", "project-stack");
+  for (const tech of project.stack.filter(Boolean)) stack.append(element("li", tech));
+  addSection("How it was built", paragraph(project.summary), stack.childElementCount && stack,
     project.datasets && paragraph("Data sources: " + project.datasets));
 
   const links = project.links.filter(link => link.url && link.label);
@@ -89,12 +132,6 @@ function showDetails(project) {
     addSection("Links", group);
   }
 }
-
-openButton.addEventListener("click", () => {
-  showDetails(selected);
-  modal.showModal();
-  content.scrollTop = 0;
-});
 
 modal.addEventListener("click", event => {
   if (event.target === modal) modal.close();
