@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Portfolio of Siya Gour — Computer Science Student. User-focused product thinking, AI/ML, and practical engineering.">
-  <meta name="theme-color" content="#07080B">
+  <meta name="theme-color" content="#0D0D0D">
 
   <title>Siya Gour — Computer Science Student</title>
 
@@ -146,6 +146,51 @@
           <h2 class="section-title">Skills</h2>
         </div>
 
+        <!-- Detail layers share the native coordinates of the four Skills drawings. -->
+        <template id="skill-details">
+          <svg data-art="sketchbook" viewBox="0 0 369 340">
+            <g class="kit-colour">
+              <path fill="#ffcc22" d="M256 238 307 134Q311 127 325 138L274 246 269 244 265 245 262 240Z"/>
+              <path fill="#f78caa" d="M317 111 322 101Q326 92 337 98Q344 101 340 110L335 120Q328 111 317 111Z"/>
+            </g>
+            <path class="kit-sketch" pathLength="1" d="M245 281Q219 266 204 274T171 276Q147 268 126 284" stroke="#4b4035" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <svg data-art="terminal" viewBox="0 0 367 340">
+            <defs>
+              <radialGradient id="kit-phosphor">
+                <stop stop-color="#235634"/>
+                <stop offset="1" stop-color="#102718"/>
+              </radialGradient>
+              <clipPath id="kit-type-mask">
+                <rect class="kit-type" width="120" height="50"/>
+              </clipPath>
+            </defs>
+            <path class="kit-idle-cursor" stroke="#343434" stroke-width="10" d="M137 125 165 130"/>
+            <g class="kit-screen">
+              <path fill="url(#kit-phosphor)" d="M85 147Q87 100 101 62Q105 49 126 51Q188 55 237 68Q256 71 252 92L239 173Q236 193 219 190Q159 184 101 170Q82 166 85 147Z"/>
+              <g transform="translate(106 85) rotate(9) skewX(-8)" fill="#a2f9a6">
+                <text x="0" y="36" textLength="120" lengthAdjust="spacingAndGlyphs" clip-path="url(#kit-type-mask)">hello</text>
+                <rect class="kit-type-cursor" x="0" y="39" width="17" height="5"/>
+              </g>
+            </g>
+          </svg>
+          <svg data-art="toolbox" viewBox="0 0 339 340">
+            <path class="kit-colour" fill="#cd3029" fill-rule="evenodd"
+              d="M3 139 11 92Q14 64 35 59L135 32 145 46 160 43 163 57 182 52 180 35 188 31 180 19 243 3Q273 -3 278 25L260 100Q259 108 247 111L235 114 232 111 204 118 205 124 76 158 73 154 43 162 44 168 25 173Q-1 180 3 139Z
+                 M16 189Q13 177 28 174L250 115Q273 110 285 129L336 207 328 272Q327 283 312 287L92 337Q70 341 62 328L17 253Z
+                 M22 190Q18 179 33 176L252 119Q271 114 281 130L332 204Q340 219 322 224L84 279Q69 282 61 266Z
+                 M190 258 228 249 230 264 224 267 223 280 200 285 197 276 190 275Z
+                 M142 285 169 279 175 293 168 297 171 305 245 287 245 264 270 257 271 276 264 280 263 294Q264 305 251 309L174 326Q154 330 153 302L142 302Z"/>
+          </svg>
+          <svg data-art="satellite" viewBox="0 0 420 254">
+            <path class="kit-colour" fill="#204f96" d="M5 171 126 119 155 190 34 246Z M279 61 382 14 416 77 313 127Z"/>
+            <circle class="kit-light" cx="245" cy="8" r="7" fill="#ed3932"/>
+            <g fill="none" stroke="#f3f5f7" stroke-width="1.25">
+              <circle class="kit-ring" cx="245" cy="8" r="48" vector-effect="non-scaling-stroke"/>
+              <circle class="kit-ring" cx="245" cy="8" r="48" vector-effect="non-scaling-stroke"/>
+            </g>
+          </svg>
+        </template>
         <div id="skills-mount">
           <div class="skills-index-wrapper">
             <div class="skills-cards-grid" role="region" aria-label="Technical and Product Skills Index">
@@ -241,16 +286,16 @@
                 <svg class="lunar-flag-svg" viewBox="0 0 54 70" width="54" height="70" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="flag-fabric-linkedin" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#2D3342" />
-                      <stop offset="50%" stop-color="#212634" />
-                      <stop offset="100%" stop-color="#181C26" />
+                      <stop offset="0%" stop-color="#473D34" />
+                      <stop offset="50%" stop-color="#322A24" />
+                      <stop offset="100%" stop-color="#241D19" />
                     </linearGradient>
                   </defs>
                   <ellipse cx="7" cy="66" rx="9.5" ry="2.6" fill="rgba(0,0,0,0.65)" />
-                  <line x1="7" y1="3" x2="7" y2="66" stroke="#D1D5DB" stroke-width="2.2" stroke-linecap="round" />
-                  <line x1="7" y1="4" x2="50" y2="4" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" />
-                  <circle cx="7" cy="3" r="2.4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="0.6" />
-                  <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#flag-fabric-linkedin)" stroke="#94A3B8"
+                  <line x1="7" y1="3" x2="7" y2="66" stroke="#DFD4C4" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="7" y1="4" x2="50" y2="4" stroke="#BBAE99" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="7" cy="3" r="2.4" fill="#FAF0DF" stroke="#BBAE99" stroke-width="0.6" />
+                  <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#flag-fabric-linkedin)" stroke="#BBAB94"
                     stroke-width="1.2" class="flag-cloth" />
                   <g class="flag-symbol flag-symbol-linkedin" transform="translate(19.5, 9.5)">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -268,19 +313,19 @@
                 <svg class="lunar-flag-svg" viewBox="0 0 54 70" width="54" height="70" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="flag-fabric-github" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#2D3342" />
-                      <stop offset="50%" stop-color="#212634" />
-                      <stop offset="100%" stop-color="#181C26" />
+                      <stop offset="0%" stop-color="#473D34" />
+                      <stop offset="50%" stop-color="#322A24" />
+                      <stop offset="100%" stop-color="#241D19" />
                     </linearGradient>
                   </defs>
                   <ellipse cx="7" cy="66" rx="9.5" ry="2.6" fill="rgba(0,0,0,0.65)" />
-                  <line x1="7" y1="3" x2="7" y2="66" stroke="#D1D5DB" stroke-width="2.2" stroke-linecap="round" />
-                  <line x1="7" y1="4" x2="50" y2="4" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" />
-                  <circle cx="7" cy="3" r="2.4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="0.6" />
-                  <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#flag-fabric-github)" stroke="#94A3B8"
+                  <line x1="7" y1="3" x2="7" y2="66" stroke="#DFD4C4" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="7" y1="4" x2="50" y2="4" stroke="#BBAE99" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="7" cy="3" r="2.4" fill="#FAF0DF" stroke="#BBAE99" stroke-width="0.6" />
+                  <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#flag-fabric-github)" stroke="#BBAB94"
                     stroke-width="1.2" class="flag-cloth" />
                   <g class="flag-symbol" transform="translate(19.5, 9.5)">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="#F6EDDE" aria-hidden="true">
                       <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
                     </svg>
@@ -295,19 +340,19 @@
                 <svg class="lunar-flag-svg" viewBox="0 0 54 70" width="54" height="70" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="flag-fabric-email" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#2D3342" />
-                      <stop offset="50%" stop-color="#212634" />
-                      <stop offset="100%" stop-color="#181C26" />
+                      <stop offset="0%" stop-color="#473D34" />
+                      <stop offset="50%" stop-color="#322A24" />
+                      <stop offset="100%" stop-color="#241D19" />
                     </linearGradient>
                   </defs>
                   <ellipse cx="7" cy="66" rx="9.5" ry="2.6" fill="rgba(0,0,0,0.65)" />
-                  <line x1="7" y1="3" x2="7" y2="66" stroke="#D1D5DB" stroke-width="2.2" stroke-linecap="round" />
-                  <line x1="7" y1="4" x2="50" y2="4" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" />
-                  <circle cx="7" cy="3" r="2.4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="0.6" />
-                  <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#flag-fabric-email)" stroke="#94A3B8"
+                  <line x1="7" y1="3" x2="7" y2="66" stroke="#DFD4C4" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="7" y1="4" x2="50" y2="4" stroke="#BBAE99" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="7" cy="3" r="2.4" fill="#FAF0DF" stroke="#BBAE99" stroke-width="0.6" />
+                  <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#flag-fabric-email)" stroke="#BBAB94"
                     stroke-width="1.2" class="flag-cloth" />
                   <g class="flag-symbol" transform="translate(19.5, 9.5)">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F6EDDE" stroke-width="2"
                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -323,20 +368,20 @@
                 <svg class="lunar-flag-svg" viewBox="0 0 54 70" width="54" height="70" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="flag-fabric-resume" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#2D3342" />
-                      <stop offset="50%" stop-color="#212634" />
-                      <stop offset="100%" stop-color="#181C26" />
+                      <stop offset="0%" stop-color="#473D34" />
+                      <stop offset="50%" stop-color="#322A24" />
+                      <stop offset="100%" stop-color="#241D19" />
                     </linearGradient>
                   </defs>
                   <!-- Ground Planting Contact Shadow on Lunar Dust -->
                   <ellipse cx="7" cy="66" rx="9.5" ry="2.6" fill="rgba(0,0,0,0.65)" />
-                  <line x1="7" y1="3" x2="7" y2="66" stroke="#D1D5DB" stroke-width="2.2" stroke-linecap="round" />
-                  <line x1="7" y1="4" x2="50" y2="4" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" />
-                  <circle cx="7" cy="3" r="2.4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="0.6" />
-                  <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#flag-fabric-resume)" stroke="#94A3B8"
+                  <line x1="7" y1="3" x2="7" y2="66" stroke="#DFD4C4" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="7" y1="4" x2="50" y2="4" stroke="#BBAE99" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="7" cy="3" r="2.4" fill="#FAF0DF" stroke="#BBAE99" stroke-width="0.6" />
+                  <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#flag-fabric-resume)" stroke="#BBAB94"
                     stroke-width="1.2" class="flag-cloth" />
                   <g class="flag-symbol" transform="translate(19.5, 9.5)">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F6EDDE" stroke-width="2"
                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                       <polyline points="14 2 14 8 20 8"></polyline>
@@ -355,7 +400,7 @@
 
   <!-- Global Semantic Footer Landmark -->
   <footer class="site-footer" id="site-footer"
-    style="padding: var(--space-8) 0; border-top: 1px solid var(--border-subtle); background-color: var(--color-bg);">
+    style="padding: var(--space-8) 0; border-top: 1px solid transparent; background-color: var(--color-bg);">
     <div class="wrap"
       style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-4);">
       <p style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted);">

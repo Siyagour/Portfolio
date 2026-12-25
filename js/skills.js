@@ -1,21 +1,63 @@
 import { skillsData } from "../data/skills.js";
 
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+function prepareDrawing(drawing, art) {
+  let timer;
+  function play() {
+    clearTimeout(timer);
+    drawing.classList.remove("is-playing");
+    // Restart even if a tap arrives during the previous one-shot effect.
+    void drawing.offsetWidth;
+    drawing.classList.add("is-playing");
+    timer = setTimeout(() => drawing.classList.remove("is-playing"), 1800);
+  }
+
+  drawing.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse" && !reducedMotion.matches) play();
+  });
+  drawing.addEventListener("focus", () => {
+    if (drawing.matches(":focus-visible") && !reducedMotion.matches) play();
+  });
+  drawing.addEventListener("click", play);
+
+  if (!reducedMotion.matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (!reducedMotion.matches) play();
+    }, { threshold: .5 });
+    art.addEventListener("load", () => observer.observe(drawing), { once: true });
+  }
+}
+
 export function renderSkillsIndex() {
   const mount = document.querySelector("#skills-mount");
-  const choices = document.createElement("fieldset");
-  choices.className = "kit-choices";
-  const legend = document.createElement("legend");
-  legend.className = "visually-hidden";
-  legend.textContent = "Choose a skill category";
-  choices.append(legend);
+  const details = document.querySelector("#skill-details").content;
+  const rows = skillsData.categories.map(category => {
+    const row = document.createElement("div");
+    row.className = "kit-row";
 
-  const panel = document.createElement("div");
-  panel.className = "kit-panel";
-  panel.setAttribute("aria-live", "polite");
-  function display(category) {
-    const story = document.createElement("p");
-    story.className = "kit-example";
-    story.textContent = category.example;
+    const heading = document.createElement("h3");
+    const drawing = document.createElement("button");
+    drawing.type = "button";
+    drawing.className = "kit-drawing";
+    drawing.dataset.art = category.illustration;
+    drawing.setAttribute("aria-label", "Replay " + category.illustration + " detail");
+    const frame = document.createElement("span");
+    frame.className = "kit-frame";
+    frame.setAttribute("aria-hidden", "true");
+    const art = document.createElement("img");
+    art.src = "assets/images/skills-" + category.illustration + ".webp";
+    art.alt = "";
+    art.loading = "lazy";
+    const layer = details.querySelector(`[data-art="${category.illustration}"]`);
+    frame.append(art, layer.cloneNode(true));
+    drawing.append(frame);
+    prepareDrawing(drawing, art);
+    heading.append(drawing, category.title);
+
+    const inventory = document.createElement("div");
     const list = document.createElement("ul");
     list.className = "kit-skills";
     list.setAttribute("aria-label", category.title);
@@ -24,7 +66,6 @@ export function renderSkillsIndex() {
       item.textContent = skill;
       list.append(item);
     }
-    const inventory = document.createElement("div");
     inventory.append(list);
     if (category.caption) {
       const note = document.createElement("p");
@@ -34,9 +75,9 @@ export function renderSkillsIndex() {
     }
     const projects = document.createElement("div");
     projects.className = "kit-projects";
-    const heading = document.createElement("span");
-    heading.textContent = "Used in";
-    projects.append(heading);
+    const label = document.createElement("span");
+    label.textContent = "Used in";
+    projects.append(label);
     for (const id of category.usedIn) {
       const moon = document.querySelector(`#projects button[data-project-id="${id}"]`);
       if (!moon) continue;
@@ -48,31 +89,10 @@ export function renderSkillsIndex() {
       button.addEventListener("click", () => moon.click());
       projects.append(button);
     }
-    if (projects.childElementCount > 1) inventory.append(projects);
-    panel.replaceChildren(story, inventory);
-  }
-
-  for (const [index, category] of skillsData.categories.entries()) {
-    const label = document.createElement("label");
-    const input = document.createElement("input");
-    input.type = "radio";
-    input.name = "skill-category";
-    input.checked = index === 0;
-    input.addEventListener("change", () => display(category));
-    const item = document.createElement("span");
-    item.className = "kit-item";
-    const art = document.createElement("img");
-    art.src = "assets/images/skills-" + category.illustration + ".webp";
-    art.alt = "";
-    art.loading = "lazy";
-    const name = document.createElement("span");
-    name.textContent = category.title;
-    item.append(art, name);
-    label.append(input, item);
-    choices.append(label);
-  }
-  display(skillsData.categories[0]);
-  mount.replaceChildren(choices, panel);
+    row.append(heading, inventory, projects);
+    return row;
+  });
+  mount.replaceChildren(...rows);
 }
 
 renderSkillsIndex();

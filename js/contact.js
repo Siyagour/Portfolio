@@ -10,7 +10,7 @@
  * - Verified destinations (LinkedIn, GitHub, Email) are clickable links opening in new tabs (or mailto).
  * - Unconfigured destinations remain visually present but non-interactive (role="link" aria-disabled="true").
  * - Lighter charcoal fabric, silver-grey border, sharp high-contrast symbols.
- * - LinkedIn accented with electric blue; GitHub, Email, Resume in soft white.
+ * - LinkedIn accented with muted gold; GitHub, Email, Resume in soft white.
  * - Contain absolutely no text, labels, captions, numbers, or pending messages under or on hover.
  */
 
@@ -62,7 +62,7 @@ const LUNAR_FLAG_CONFIG = [
     tilt: -2,
     symbolSvg: `
       <g class="flag-symbol" transform="translate(19.5, 9.5)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="#F6EDDE" aria-hidden="true">
           <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
         </svg>
       </g>
@@ -76,7 +76,7 @@ const LUNAR_FLAG_CONFIG = [
     tilt: 2,
     symbolSvg: `
       <g class="flag-symbol" transform="translate(19.5, 9.5)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F6EDDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="2"></rect>
           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
         </svg>
@@ -91,7 +91,7 @@ const LUNAR_FLAG_CONFIG = [
     tilt: 5,
     symbolSvg: `
       <g class="flag-symbol" transform="translate(19.5, 9.5)">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F6EDDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
           <polyline points="14 2 14 8 20 8"></polyline>
           <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -114,23 +114,23 @@ function buildFlagSvg(symbolSvg, flagId) {
     <svg class="lunar-flag-svg" viewBox="0 0 54 70" width="54" height="70" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#2D3342" />
-          <stop offset="50%" stop-color="#212634" />
-          <stop offset="100%" stop-color="#181C26" />
+          <stop offset="0%" stop-color="#473D34" />
+          <stop offset="50%" stop-color="#322A24" />
+          <stop offset="100%" stop-color="#241D19" />
         </linearGradient>
       </defs>
       <!-- Ground Planting Contact Shadow on Lunar Dust -->
       <ellipse cx="7" cy="66" rx="9.5" ry="2.6" fill="rgba(0,0,0,0.65)" />
       
       <!-- Vertical Metallic Flagpole -->
-      <line x1="7" y1="3" x2="7" y2="66" stroke="#D1D5DB" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="7" y1="3" x2="7" y2="66" stroke="#DFD4C4" stroke-width="2.2" stroke-linecap="round" />
       <!-- Top Horizontal Support Crossbar (Apollo-style) -->
-      <line x1="7" y1="4" x2="50" y2="4" stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" />
+      <line x1="7" y1="4" x2="50" y2="4" stroke="#BBAE99" stroke-width="1.6" stroke-linecap="round" />
       <!-- Pole Finial Cap -->
-      <circle cx="7" cy="3" r="2.4" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="0.6" />
+      <circle cx="7" cy="3" r="2.4" fill="#FAF0DF" stroke="#BBAE99" stroke-width="0.6" />
       
       <!-- Flag Fabric (Lighter charcoal with silver-grey border) -->
-      <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#${gradId})" stroke="#94A3B8" stroke-width="1.2" class="flag-cloth" />
+      <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#${gradId})" stroke="#BBAB94" stroke-width="1.2" class="flag-cloth" />
       
       <!-- Platform Symbol Only (High Contrast) -->
       ${symbolSvg}

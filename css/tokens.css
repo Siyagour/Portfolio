@@ -1,10 +1,10 @@
 /**
  * Design Tokens — Tech + Space System
  * Approved specification:
- * - Background: #07080B
- * - Primary text: #F0F2F6
- * - Secondary text: #8A92A2
- * - Electric blue: #2563EB / #38BDF8
+ * - Background: #0D0D0D
+ * - Primary text: #F6EDDE
+ * - Secondary text: #BDBDBD
+ * - Ivory: #E6DDCF / #F6EDDE
  * - Thin, low-contrast borders
  * - Restrained, clean typography
  */
@@ -13,34 +13,36 @@
   /* ==========================================================================
      Color Palette (Approved Specification)
      ========================================================================== */
-  --color-bg: #07080B;
-  --color-bg-surface: #0E1015;
-  --color-bg-card: #12151D;
-  --color-bg-elevated: #161A24;
+  --color-bg: #0D0D0D;
+  --grain: url("../assets/vectors/grain.svg");
+  --color-bg-surface: #171717;
+  --color-bg-card: #1B1B1B;
+  --color-bg-elevated: #212121;
 
   /* Typography Colors */
-  --color-text-primary: #F0F2F6;
-  --color-text-secondary: #8A92A2;
-  --color-text-muted: #565E6D;
-  --color-text-inverse: #07080B;
+  --color-text-primary: #F6EDDE;
+  --color-text-body: #DEDEDE;
+  --color-text-secondary: #BDBDBD;
+  --color-text-muted: #AAAAAA;
+  --color-text-inverse: #0D0D0D;
 
-  /* Electric Blue Accents (Used Sparingly) */
-  --color-accent: #2563EB;
-  --color-accent-bright: #38BDF8;
-  --color-accent-subtle: rgba(56, 189, 248, 0.05);
-  --color-accent-glow: rgba(37, 99, 235, 0.12);
+  /* Ivory Accents (Used Sparingly) */
+  --color-accent: #E6DDCF;
+  --color-accent-bright: #F6EDDE;
+  --color-accent-subtle: rgba(246, 237, 222, 0.05);
+  --color-accent-glow: rgba(246, 237, 222, 0.12);
 
   /* Subtle Low-Contrast Charcoal Borders */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-medium: rgba(255, 255, 255, 0.14);
-  --border-focus: #38BDF8;
+  --border-focus: #F6EDDE;
 
   /* Status Colors */
-  --color-status-in-progress: #F59E0B;
-  --color-status-in-progress-bg: rgba(245, 158, 11, 0.1);
-  --color-status-in-progress-border: rgba(245, 158, 11, 0.25);
+  --color-status-in-progress: #F6EDDE;
+  --color-status-in-progress-bg: rgba(246, 237, 222, 0.1);
+  --color-status-in-progress-border: rgba(246, 237, 222, 0.25);
 
-  --color-locked: #4A5160;
+  --color-locked: #999999;
 
   /* ==========================================================================
      Typography

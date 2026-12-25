@@ -1,9 +1,9 @@
 #projects {
-  color: #f0f0f0;
-  background: #000;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
 }
 #projects .section-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-#projects .section-subtitle { color: #dadada; }
+#projects .section-subtitle { color: var(--color-text-secondary); }
 .phase-choices {
   --moon-size: clamp(80px, 9.5vw, 145px);
   --columns: 6;
@@ -23,7 +23,7 @@
   z-index: -1;
   pointer-events: none;
   fill: none;
-  stroke: #777;
+  stroke: #808080;
 }
 .phase-choices button {
   display: grid;
@@ -31,7 +31,7 @@
   align-self: start;
   min-width: 0;
   padding-inline: .45rem;
-  color: #ccc;
+  color: var(--color-text-secondary);
   scroll-margin-block: 5rem;
 }
 .phase-name {
@@ -43,8 +43,8 @@
   font: 400 clamp(.82rem, 1vw, .93rem)/1.45 var(--font-sans);
   text-wrap: pretty;
 }
-.phase-description { display: none; color: #fff; }
-.phase-result { color: #b7bdc6; }
+.phase-description { display: none; color: var(--color-text-primary); }
+.phase-result { color: var(--color-text-secondary); }
 .phase-choices button:is(:hover, :focus-visible) .phase-description { display: block; }
 .phase-choices button:is(:first-of-type, :last-of-type) { margin-top: var(--rise); }
 .phase-choices button:is(:nth-of-type(2), :nth-of-type(5)) { margin-top: calc(var(--rise) / 3); }
@@ -62,30 +62,30 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #050710;
+  background: #0e0e0e;
   opacity: .77;
   filter: blur(calc(var(--moon-size) * .014));
   transform: scale(1.07);
 }
 .phase-moon[data-phase="2"]::before {
-  background: linear-gradient(to right, #050710 50%, transparent 50%),
-    radial-gradient(ellipse 30% 50%, #050710 99%, transparent 100%);
+  background: linear-gradient(to right, #0e0e0e 50%, transparent 50%),
+    radial-gradient(ellipse 30% 50%, #0e0e0e 99%, transparent 100%);
 }
 .phase-moon[data-phase="3"]::before {
-  background: linear-gradient(to right, #050710 50%, transparent 50%);
+  background: linear-gradient(to right, #0e0e0e 50%, transparent 50%);
 }
 .phase-moon[data-phase="4"]::before {
-  background: radial-gradient(ellipse 30% 50% at right, transparent 99%, #050710 100%) left / 50% 100% no-repeat;
+  background: radial-gradient(ellipse 30% 50% at right, transparent 99%, #0e0e0e 100%) left / 50% 100% no-repeat;
 }
 .phase-moon[data-phase="5"]::before { content: none; }
 .phase-moon[data-phase="6"]::before {
-  background: radial-gradient(ellipse 30% 50% at left, transparent 99%, #050710 100%) right / 50% 100% no-repeat;
+  background: radial-gradient(ellipse 30% 50% at left, transparent 99%, #0e0e0e 100%) right / 50% 100% no-repeat;
 }
 .phase-choices button:is(:hover, :focus-visible) .phase-moon { transform: scale(1.04); }
-.phase-choices button.is-selected { color: white; }
+.phase-choices button.is-selected { color: var(--color-text-primary); }
 .phase-choices button.is-selected .phase-moon {
   transform: scale(1.1);
-  box-shadow: 0 0 18px #daeaff52, 0 0 42px #c6d6f42e;
+  box-shadow: 0 0 18px #ffffff42, 0 0 42px #ffffff20;
 }
 
 #project-modal {
@@ -97,17 +97,14 @@
   max-width: none;
   max-height: 90dvh;
   overflow: hidden;
-  color: #dbdee4;
+  color: var(--color-text-body);
   background:
-    radial-gradient(ellipse at 8% 10%, #26334980, transparent 54%),
-    radial-gradient(1px 1px at 22% 30%, #fff6, transparent) 0 0 / 79px 107px,
-    radial-gradient(1.4px 1.4px at 65% 74%, #d8edff55, transparent) 0 0 / 137px 91px,
-    radial-gradient(1px 1px at 70% 15%, #fff4, transparent) 0 0 / 59px 47px,
-    #0d1016;
-  border: 1px solid #424850;
+    url("../assets/vectors/stardust.svg") left top / min(35vw, 390px) auto no-repeat,
+    var(--grain), #151515;
+  border: 1px solid #484848;
   border-radius: 14px;
 }
-#project-modal::backdrop { background: #000c; backdrop-filter: blur(6px); }
+#project-modal::backdrop { background: #0d0d0dd9; backdrop-filter: blur(6px); }
 body:has(#project-modal[open]) { overflow: hidden; }
 .project-toolbar { display: flex; justify-content: flex-end; padding: .5rem 1.5rem; }
 .project-toolbar button, .project-links a {
@@ -117,22 +114,22 @@ body:has(#project-modal[open]) { overflow: hidden; }
   gap: .6rem;
   min-height: 44px;
   padding: .5rem 1rem;
-  background: #141820;
-  border: 1px solid #555d69;
-  color: white;
+  background: #202020;
+  border: 1px solid #666;
+  color: var(--color-text-primary);
   border-radius: 6px;
   font-size: .93rem;
   font-weight: 500;
 }
 .project-toolbar button span { font: 1.4rem/1 var(--font-sans); }
-.project-toolbar button:hover, .project-links a:hover { background: #303845; }
+.project-toolbar button:hover, .project-links a:hover { background: #353535; }
 #project-content {
   display: grid;
   grid-template-columns: 36% minmax(0, 1fr);
   max-height: calc(90dvh - 2px - 44px - 1rem);
   overflow: auto;
   overscroll-behavior: contain;
-  scrollbar-color: #646569 transparent;
+  scrollbar-color: #808080 transparent;
   line-height: 1.6;
   overflow-wrap: anywhere;
   outline-offset: -3px;
@@ -144,17 +141,17 @@ body:has(#project-modal[open]) { overflow: hidden; }
 }
 .project-visual .phase-moon {
   margin-left: calc(var(--moon-size) * -.2);
-  box-shadow: 0 0 52px #accfff26;
+  box-shadow: 0 0 52px #ffffff1a;
 }
 @media (prefers-reduced-motion: no-preference) {
   #project-modal[open] .phase-moon { animation: moon-arrival .55s ease-out; }
 }
 @keyframes moon-arrival { from { transform: translateX(-16%); opacity: .35; } }
 .project-result:not(:empty) { padding: 2rem 1rem 0 var(--gutter); }
-.project-result p { font: 400 clamp(1.45rem, 2.15vw, 2rem)/1.23 Georgia, serif; color: #f6f7fa; }
+.project-result p { font: 400 clamp(1.45rem, 2.15vw, 2rem)/1.23 Georgia, serif; color: var(--color-text-primary); }
 .project-result small, .project-category {
   display: block;
-  color: #bac4d1;
+  color: var(--color-text-secondary);
   font: .8rem/1.5 var(--font-mono);
 }
 .project-result small { margin-top: .8rem; }
@@ -162,7 +159,7 @@ body:has(#project-modal[open]) { overflow: hidden; }
 .project-details {
   padding: 1rem var(--gutter) 2.6rem;
   border-left: 1px solid #ffffff1c;
-  background: #090b102b;
+  background: #1010102b;
 }
 .project-details img {
   width: 100%;
@@ -174,12 +171,12 @@ body:has(#project-modal[open]) { overflow: hidden; }
 }
 #project-title {
   font: 400 clamp(2rem, 4vw, 3.25rem)/1.1 Georgia, serif;
-  color: #fff;
+  color: var(--color-text-primary);
   margin-bottom: .5rem;
 }
 #project-title + p { font-size: 1.12rem; }
-.project-details section { margin-top: 1.45rem; border-top: 1px solid #ffffff26; padding-top: 1.2rem; }
-.project-details h4 { color: #fff; font: 400 1.5rem/1.2 Georgia, serif; }
+.project-details section { margin-top: 1.45rem; border-top: 1px solid #ffffff20; padding-top: 1.2rem; }
+.project-details h4 { color: var(--color-text-primary); font: 400 1.5rem/1.2 Georgia, serif; }
 .project-details section > * + * { margin-top: .65rem; }
 .project-details .role-orbit { margin-top: 1.25rem; }
 .role-orbit li { position: relative; padding-left: 2rem; }
@@ -193,8 +190,8 @@ body:has(#project-modal[open]) { overflow: hidden; }
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #d8edff;
-  box-shadow: 0 0 10px #b2d8ff80;
+  background: var(--color-text-primary);
+  box-shadow: 0 0 10px #ffffff42;
 }
 .role-orbit li:not(:last-child)::before {
   content: "";
@@ -203,19 +200,19 @@ body:has(#project-modal[open]) { overflow: hidden; }
   height: 100%;
   width: 9px;
   left: 2px;
-  border-left: 1px solid #75869c;
+  border-left: 1px solid #888;
   border-radius: 100% 0 0 100% / 50%;
 }
 .role-orbit li:nth-child(even)::before { left: 10px; transform: scaleX(-1); }
 .project-stack, .project-links { display: flex; flex-wrap: wrap; gap: .55rem; }
 .project-stack li {
   padding: .22rem .68rem;
-  border: 1px solid #535c69;
+  border: 1px solid #606060;
   border-radius: 2rem;
   font-size: .85rem;
 }
-.project-links a:first-child { color: #12161d; background: #edf2fa; border-color: transparent; }
-.project-links a:first-child:hover { background: #cbd9ea; }
+.project-links a:first-child { color: #171717; background: var(--color-text-primary); border-color: transparent; }
+.project-links a:first-child:hover { background: #fffbf4; }
 
 @media (max-width: 860px) {
   .phase-choices {

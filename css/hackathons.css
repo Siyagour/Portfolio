@@ -1,303 +1,133 @@
-/**
- * Hackathons Section Styles — Expandable Mission Log Entries
- * Accessible <details> / <summary> disclosure pattern with smooth chevron toggle.
- */
-
-/* ==========================================================================
-   Mission Log Container & Layout
-   ========================================================================== */
-.missions-container {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  width: 100%;
-}
-
-.mission-log-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  width: 100%;
-}
-
-/* Individual Collapsible Details Card */
-.mission-log-entry {
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  transition: border-color var(--transition-fast),
-              background-color var(--transition-fast);
-  overflow: hidden;
-}
-
-.mission-log-entry:hover {
-  border-color: var(--border-medium);
-}
-
-.mission-log-entry[open] {
-  border-color: var(--border-medium);
-  background-color: var(--color-bg-card);
-}
-
-/* ==========================================================================
-   Summary Bar (Collapsed State)
-   ========================================================================== */
-.mission-log-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-4) var(--space-6);
-  cursor: pointer;
-  user-select: none;
-  list-style: none;
-  gap: var(--space-4);
-  transition: background-color var(--transition-fast);
-}
-
-.mission-log-summary::-webkit-details-marker {
-  display: none;
-}
-
-.mission-log-summary:hover {
-  background-color: rgba(255, 255, 255, 0.02);
-}
-
-.mission-log-summary:focus-visible {
-  outline: 2px solid var(--color-accent-bright);
-  outline-offset: -2px;
-}
-
-/* Summary Left: Code & Titles */
-.summary-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  flex-wrap: wrap;
-}
-
-.mission-code-num {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  letter-spacing: var(--tracking-wider);
-}
-
-.summary-titles {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.mission-event-title {
-  font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--color-text-primary);
-  letter-spacing: var(--tracking-tight);
-  margin: 0;
-}
-
-.mission-project-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--color-text-secondary);
-}
-
-/* Summary Right: Result Badge & Chevron */
-.summary-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex-shrink: 0;
-}
-
-.mission-outcome-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--color-text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
-  letter-spacing: var(--tracking-wide);
-}
-
-.chevron-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-muted);
-  transition: transform var(--transition-fast), color var(--transition-fast);
-}
-
-.mission-log-summary:hover .chevron-wrap {
+#hackathons {
+  background-color: var(--color-bg);
   color: var(--color-text-primary);
 }
-
-/* Invert Chevron on Open */
-.mission-log-entry[open] .chevron-wrap {
-  transform: rotate(180deg);
-  color: var(--color-accent-bright);
-}
-
-/* ==========================================================================
-   Expanded Content Body
-   ========================================================================== */
-.mission-expanded-content {
-  padding: var(--space-4) var(--space-6) var(--space-6);
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  background-color: rgba(0, 0, 0, 0.2);
-}
-
-.mission-meta-grid {
+#missions-mount {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-3);
-  padding: var(--space-2) 0;
+  gap: 1.25rem;
 }
-
-.mission-meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.meta-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.meta-value {
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-}
-
-.mission-tagline {
-  font-size: var(--text-sm);
-  font-style: italic;
-  color: var(--color-text-secondary);
-  margin: 0;
-}
-
-/* Contributions Section */
-.mission-contributions-section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.contributions-heading {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-.contributions-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.contribution-item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
-}
-
-.contribution-bullet {
-  color: var(--color-accent-bright);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  flex-shrink: 0;
-}
-
-/* Demo Link */
-.mission-actions-row {
-  display: flex;
+.mission-card {
+  --inset: clamp(1.5rem, 3.5vw, 3.25rem);
+  display: grid;
+  --rank-width: 23%;
+  grid-template-columns: var(--rank-width) minmax(0, 1fr);
   align-items: center;
-  padding-top: var(--space-2);
+  padding-block: clamp(.625rem, 10vh - 4rem, 1rem);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
 }
-
-.mission-demo-link {
+.mission-result {
+  padding-inline: 1rem;
+  text-align: center;
+}
+.mission-rank {
+  font: 400 3.5rem/1 Georgia, serif;
+  letter-spacing: -.035em;
+}
+.mission-context {
+  margin: .8rem auto 0;
+  font-size: .93rem;
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+.mission-info {
+  padding-inline: var(--inset);
+  border-left: 1px solid var(--border-medium);
+}
+.mission-number {
+  font: .78rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--color-text-muted);
+}
+.mission-event-title {
+  margin-top: .5rem;
+  font: 400 clamp(1.5rem, 2.6vw, 2.5rem)/1.2 Georgia, serif;
+  text-wrap: balance;
+}
+.mission-project-meta {
+  margin-top: .35rem;
+  color: var(--color-text-secondary);
+  text-wrap: balance;
+}
+.mission-reflection {
+  margin: 1rem 0 .55rem;
+  font: italic clamp(1.12rem, 1.55vw, 1.4rem)/1.4 Georgia, serif;
+  color: var(--color-text-body);
+  text-wrap: pretty;
+}
+.mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  font-size: .94rem;
+}
+.mission-actions > * {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: #888;
+}
+.mission-actions > *:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.mission-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(28vw, 280px);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.mission-thumbnail {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.mission-thumbnail img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.mission-photo-caption {
+  margin-top: .6rem;
+  text-align: center;
+  font-size: .875rem;
+  color: var(--color-text-secondary);
+}
+.mission-photo-viewer {
+  margin: auto;
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0 .5rem .5rem;
+  border: 1px solid var(--border-medium);
+  border-radius: 8px;
+  background: var(--color-bg-surface);
   color: var(--color-text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
-  padding: 6px 14px;
-  text-decoration: none;
-  transition: all var(--transition-fast);
 }
-
-.mission-demo-link:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: var(--color-accent-bright);
-  color: var(--color-accent-bright);
+.mission-photo-viewer::backdrop { background: rgb(0 0 0 / 85%); }
+.mission-photo-close { display: block; margin-left: auto; min-height: 44px; padding-inline: .5rem; }
+.mission-photo-viewer img {
+  width: auto;
+  height: auto;
+  max-height: calc(96dvh - 60px);
+  border-radius: 6px;
 }
-
-/* ==========================================================================
-   Responsive Adaptations
-   ========================================================================== */
-@media (max-width: 640px) {
-  .mission-log-summary {
-    padding: var(--space-3) var(--space-4);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
+body:has(.mission-photo-viewer[open]) { overflow: hidden; }
+@media (max-width: 760px) {
+  .mission-with-photo { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .mission-photo { width: min(100%, 260px); margin-bottom: .5rem; }
+  .mission-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem clamp(1rem, 5vw, 1.5rem) .6rem;
   }
-
-  .summary-right {
-    width: 100%;
-    justify-content: space-between;
+  .mission-result { padding: 0; text-align: left; }
+  .mission-rank { font-size: 2.75rem; }
+  .mission-context { margin-top: .35rem; font-size: .875rem; }
+  .mission-info {
+    margin-top: 1.1rem;
+    padding: 1.1rem 0 0;
+    border-left: none;
+    border-top: 1px solid var(--border-medium);
   }
-
-  .mission-expanded-content {
-    padding: var(--space-4);
-  }
+  .mission-actions { column-gap: 1rem; font-size: .9rem; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .chevron-wrap {
-    transition: none;
-  }
-}
-#hackathons { background: #000; color: #f3f3f3; }
-#hackathons .section-title { color: #f3f3f3; }
-.mission-log-list { gap: 0; }
-.mission-log-entry, .mission-log-entry[open] {
-  background: transparent;
-  border: 0;
-  border-top: 1px solid #878787;
-  border-radius: 0;
-}
-.mission-log-entry:last-child { border-bottom: 1px solid #878787; }
-.mission-log-summary { padding: clamp(1.1rem,3vw,2.2rem) .25rem; }
-.mission-event-title { font: 400 clamp(1.4rem,2.6vw,2.5rem)/1.2 Georgia, serif; color: #f4f4f4; }
-.mission-project-meta { font-size: .9rem; color: #dddddd; }
-.mission-outcome-badge { border: none; background: transparent; color: #dadada; padding: 0; font-size: .93rem; white-space: normal; }
-.summary-right { flex-shrink: 1; }
-.chevron-wrap, .mission-log-entry[open] .chevron-wrap { color: #dadada; }
-.mission-expanded-content { background: #101010; --color-text-muted: #cecece; --color-text-secondary: #e9e9e9; }
-.mission-meta-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); }
-.contribution-item,.meta-value { font-size: .95rem; }
