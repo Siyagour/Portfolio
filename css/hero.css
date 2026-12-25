@@ -9,7 +9,7 @@
   position: absolute;
   inset: 0 0 0 30%;
   z-index: -1;
-  background: url("../assets/images/spiral-galaxy.png") center / cover no-repeat;
+  background: url("../assets/images/spiral-galaxy.webp") center / cover no-repeat;
   mask-image: linear-gradient(to right, transparent, #000 48%),
               linear-gradient(to bottom, #0002, #000 18%, #000 75%, transparent);
   mask-composite: intersect;

@@ -151,14 +151,15 @@ export const projectsData = [
     tagline:
       "A GIS-based disaster-management concept exploring spatial analysis to support planning and decision-making.",
     summary:
-      "A student project created with one partner, currently at the demo-prototype stage to explain the idea to a professor. Explores spatial analysis to support planning and decision-making.",
+      "Built with one partner. The demo lets you explore flood planning on a map. A first Random Forest model for Pathanamthitta scored 0.96 AUC against the official KSDMA flood-zone map on areas held out from training.",
     team: "Student Project (Collaborating with 1 partner)",
     roles: [
       "Project Contributor"
     ],
     highlights: [
+      "Came up with the project idea.",
       "Collaborated as a student contributor with one partner to explore GIS-based disaster management concepts.",
-      "Contributed to planning and evaluating the spatial analysis workflow for academic review.",
+      "Contributed to planning and evaluating the spatial analysis workflow.",
       "Prototype capabilities: location search, drawing polygons and rectangles, H3 grid visualization, population estimation using density data, and CSV export."
     ],
     stack: [
@@ -168,10 +169,10 @@ export const projectsData = [
       "H3",
       "Shapely",
       "Pandas",
-      "GeoPy / OSM"
+      "GeoPy / OSM",
+      "Random Forest"
     ],
-    achievement:
-      "Active Academic Demo Prototype (Created to explain the concept and spatial analysis workflow).",
+    achievement: null,
     links: [
       {
         label: "Interactive Prototype",

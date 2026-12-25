@@ -1,19 +1,3 @@
-/**
- * Contact Section Renderer — Photorealistic Lunar Hemisphere & Enhanced Visibility Flags
- * Renders four physical interactive flags planted across the lunar surface:
- * 1. LinkedIn (Western Lunar Highlands - Active: https://linkedin.com/in/siyagour-299353360)
- * 2. GitHub (Montes Apenninus crater rim - Active: https://github.com/Siyagour)
- * 3. Email (Mare Tranquillitatis - Active: mailto:siyagour23@gmail.com)
- * 4. Resume (Eastern Lunar Highlands - Disabled until file destination is configured)
- * 
- * Strict Guidelines:
- * - Verified destinations (LinkedIn, GitHub, Email) are clickable links opening in new tabs (or mailto).
- * - Unconfigured destinations remain visually present but non-interactive (role="link" aria-disabled="true").
- * - Lighter charcoal fabric, silver-grey border, sharp high-contrast symbols.
- * - LinkedIn accented with muted gold; GitHub, Email, Resume in soft white.
- * - Contain absolutely no text, labels, captions, numbers, or pending messages under or on hover.
- */
-
 import { profileData } from "../data/profile.js";
 
 /**
@@ -102,23 +86,9 @@ const LUNAR_FLAG_CONFIG = [
   }
 ];
 
-/**
- * Builds the SVG markup for a flag with proportional sizing and silver-grey border.
- * @param {string} symbolSvg Inner symbol group
- * @param {string} flagId Unique identifier for gradient reference
- * @returns {string} SVG HTML
- */
-function buildFlagSvg(symbolSvg, flagId) {
-  const gradId = `flag-fabric-${flagId}`;
+function buildFlagSvg(symbolSvg) {
   return `
     <svg class="lunar-flag-svg" viewBox="0 0 54 70" width="54" height="70" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#473D34" />
-          <stop offset="50%" stop-color="#322A24" />
-          <stop offset="100%" stop-color="#241D19" />
-        </linearGradient>
-      </defs>
       <!-- Ground Planting Contact Shadow on Lunar Dust -->
       <ellipse cx="7" cy="66" rx="9.5" ry="2.6" fill="rgba(0,0,0,0.65)" />
       
@@ -129,8 +99,7 @@ function buildFlagSvg(symbolSvg, flagId) {
       <!-- Pole Finial Cap -->
       <circle cx="7" cy="3" r="2.4" fill="#FAF0DF" stroke="#BBAE99" stroke-width="0.6" />
       
-      <!-- Flag Fabric (Lighter charcoal with silver-grey border) -->
-      <rect x="7" y="4" width="42" height="28" rx="2.5" fill="url(#${gradId})" stroke="#BBAB94" stroke-width="1.2" class="flag-cloth" />
+      <rect x="7" y="4" width="42" height="28" rx="2.5" class="flag-cloth" />
       
       <!-- Platform Symbol Only (High Contrast) -->
       ${symbolSvg}
@@ -147,7 +116,9 @@ function buildFlagSvg(symbolSvg, flagId) {
 function renderLunarFlag(cfg, item) {
   const isAvailable = Boolean(item && item.url && item.url.trim() !== "" && item.url !== "#" && !item.placeholder);
   const positionStyle = `left: ${cfg.x}%; top: ${cfg.y}%; --flag-tilt: ${cfg.tilt}deg;`;
-  const flagSvg = buildFlagSvg(cfg.symbolSvg, cfg.key);
+  const flagSvg = buildFlagSvg(cfg.symbolSvg);
+
+  const label = escapeHTML(isAvailable ? cfg.name : cfg.name + " (coming soon)");
 
   if (isAvailable) {
     const ariaLabel = item.address ? `${cfg.name}: ${item.address}` : cfg.name;
@@ -163,11 +134,11 @@ function renderLunarFlag(cfg, item) {
         <div class="lunar-flag-visual">
           ${flagSvg}
         </div>
+        <span class="flag-label">${label}</span>
       </a>
     `;
   }
 
-  // Unavailable / Unconfigured destination — visible, non-interactive, no link, no text tooltip
   return `
     <div 
       class="lunar-flag is-disabled" 
@@ -175,11 +146,13 @@ function renderLunarFlag(cfg, item) {
       data-platform="${escapeHTML(cfg.key)}"
       role="link" 
       aria-disabled="true" 
-      aria-label="${escapeHTML(cfg.name)}"
+      tabindex="0"
+      aria-label="${label}"
     >
       <div class="lunar-flag-visual">
         ${flagSvg}
       </div>
+      <span class="flag-label">${label}</span>
     </div>
   `;
 }
@@ -197,6 +170,33 @@ export function initContactSection() {
     .join("");
 
   mountPoint.innerHTML = flagsHTML;
+
+  let preview;
+  let touch = false;
+  function clearPreview() {
+    preview?.classList.remove("is-previewing");
+    preview = null;
+  }
+
+  document.addEventListener("pointerdown", event => {
+    touch = event.pointerType === "touch";
+    if (!touch || !preview?.contains(event.target)) clearPreview();
+  });
+  document.addEventListener("keydown", () => {
+    touch = false;
+    clearPreview();
+  });
+  mountPoint.addEventListener("click", event => {
+    const flag = event.target.closest(".lunar-flag");
+    if (!flag || !touch || !event.detail) return;
+    if (flag === preview) {
+      clearPreview();
+      return;
+    }
+    event.preventDefault();
+    preview = flag;
+    flag.classList.add("is-previewing");
+  });
 }
 
 // Auto-initialize when DOM is ready in browser environment

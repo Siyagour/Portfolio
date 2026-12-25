@@ -29,13 +29,6 @@ for (const project of projectsData) {
   button.setAttribute("aria-label", project.title);
   button.setAttribute("aria-describedby", description.id);
   button.append(moon, name, description);
-  const outcome = project.achievement || project.status;
-  if (outcome) {
-    const caption = element("span", outcome, "phase-result");
-    caption.id = project.id + "-result";
-    button.append(caption);
-    button.setAttribute("aria-describedby", description.id + " " + caption.id);
-  }
 
   button.addEventListener("click", () => {
     orbit.querySelector(".is-selected")?.classList.remove("is-selected");
@@ -110,9 +103,11 @@ function showDetails(project) {
 
   const paragraph = text => text && element("p", text);
   result.replaceChildren();
-  const outcome = project.achievement || project.status;
-  if (outcome) result.append(element("p", outcome));
-  if (project.achievement && project.status) result.append(element("small", project.status));
+  if (project.id !== "satquery-ai" && project.id !== "bachat-saathi") {
+    const outcome = project.achievement || project.status;
+    if (outcome) result.append(element("p", outcome));
+    if (project.achievement && project.status) result.append(element("small", project.status));
+  }
 
   const highlights = element("ul", "", "role-orbit");
   for (const item of project.highlights.filter(Boolean)) highlights.append(element("li", item));

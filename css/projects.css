@@ -38,13 +38,13 @@
   margin-top: 1.15rem;
   font: 400 clamp(1.05rem, 1.95vw, 1.75rem)/1.18 Georgia, serif;
 }
-.phase-description, .phase-result {
+.phase-description {
+  display: none;
+  color: var(--color-text-primary);
   margin-top: .6rem;
   font: 400 clamp(.82rem, 1vw, .93rem)/1.45 var(--font-sans);
   text-wrap: pretty;
 }
-.phase-description { display: none; color: var(--color-text-primary); }
-.phase-result { color: var(--color-text-secondary); }
 .phase-choices button:is(:hover, :focus-visible) .phase-description { display: block; }
 .phase-choices button:is(:first-of-type, :last-of-type) { margin-top: var(--rise); }
 .phase-choices button:is(:nth-of-type(2), :nth-of-type(5)) { margin-top: calc(var(--rise) / 3); }
@@ -215,6 +215,7 @@ body:has(#project-modal[open]) { overflow: hidden; }
 .project-links a:first-child:hover { background: #fffbf4; }
 
 @media (max-width: 860px) {
+  .orbit-path { display: none; }
   .phase-choices {
     --moon-size: clamp(76px, 18vw, 108px);
     --rise: 0px;
